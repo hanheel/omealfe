@@ -28,20 +28,6 @@
 
 ---
 
-## 작업 유형별 가이드
-
-모든 작업은 `.claude/guides/init.md`를 가장 먼저 읽는 것으로 시작한다.
-
-| 순서 | 시점                  | 가이드 문서                      |
-| ---- | --------------------- | -------------------------------- |
-| 1    | 작업 시작 전          | `.claude/guides/init.md`         |
-| 2    | 작업 중 - UI/컴포넌트 | `.claude/guides/ui-component.md` |
-| 2    | 작업 중 - 기능 구현   | `.claude/guides/feature.md`      |
-| 3    | 커밋 시               | `.claude/guides/commit.md`       |
-| 4    | PR 작성 시            | `.claude/guides/pr.md`           |
-
----
-
 ## 코드 퀄리티 기준
 
 모든 작업에서 아래 문서를 코드 품질 기준으로 참고한다.
@@ -79,19 +65,25 @@ const useLike = (initialValue: boolean) => {
 app/                    # Next.js App Router
   layout.tsx            # Root layout (Pretendard, SUIT 폰트 CDN)
   globals.css           # 디자인 토큰 + 타이포그래피 유틸리티
+  (tabs)/
+    mypage/
+      profile/
+        validator/      # 도메인별 유효성 검사 로직 (validate.ts + validator.ts + *.test.ts)
 
 assets/
   icons/                # SVG 아이콘 (add, like, home, user)
 
 components/             # 공통 컴포넌트
 
+constants/              # 도메인 상수
+  constraints.ts        # 도메인 제약 조건 (최소·최대 길이, 정규식 등)
+  error.ts              # 에러 메시지 상수
+  message.ts            # UI 표시용 메시지 상수
+
 .claude/
-  guides/
-    init.md
-    ui-component.md
-    feature.md
-    commit.md
-    pr.md
+  conventions/
+    branch.md           # 브랜치 네이밍 컨벤션
+    ui-conventions.md   # UI 코딩 컨벤션
   skills/
     vercel-react-best-practices
 ```
@@ -318,6 +310,17 @@ https://figma.com/design/:fileKey/:fileName?node-id=:nodeId
 
 ---
 
+## 작업 범위 원칙
+
+**요청된 것만 수정한다.** 이 원칙이 모든 작업에 최우선으로 적용된다.
+
+- 요청된 파일·함수·로직만 수정할 것. 관련 없는 코드는 건드리지 않는다.
+- 작업 중 다른 버그나 개선 사항이 보여도 먼저 수정하지 않는다. 발견했다면 텍스트로 알리기만 한다.
+- 테스트 실행, 빌드 확인, 리팩토링은 명시적으로 요청받은 경우에만 수행한다.
+- 추가 작업이 필요하다고 판단되면 수행하기 전에 반드시 사용자에게 확인한다.
+
+---
+
 ## 주의사항
 
 1. **접근성을 고려**한 마크업과 ARIA 속성 사용
@@ -333,7 +336,7 @@ https://figma.com/design/:fileKey/:fileName?node-id=:nodeId
 
 - `develop`: 개발 브랜치 (default)
 - Feature 브랜치에서 작업 후 develop으로 PR
-- 브랜치명 규칙: `.claude/guides/init.md` 참고
+- 브랜치명: `type/#이슈번호-간단한-설명` (상세: `.claude/conventions/branch.md`)
 
 ---
 
